@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santee Coopers — Built for the Lowcountry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --clay:    #C4622D;
+    --clay-dk: #8C3D18;
+    --clay-lt: #F2D1BD;
+    --water:   #1C4B6E;
+    --water-lt:#D4E8F4;
+    --moss:    #3A5A2E;
+    --moss-lt: #BDD4A8;
+    --cream:   #F7F1E8;
+    --ink:     #1A1714;
+    --sand:    #E8DCC8;
+    --rust:    #A04B1F;
+    --gold:    #C8922A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(26,23,20,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(196,98,45,0.3);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--clay);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--sand); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sand);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--clay); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 6rem 5rem;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 7.5rem);
+    line-height: 0.92;
+    color: var(--cream);
+    margin-bottom: 0.3em;
+    letter-spacing: 0.02em;
+  }
+  .hero-title .accent { color: var(--clay); display: block; }
+  .hero-tagline {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--sand);
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
+    max-width: 380px;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--clay);
+    color: var(--cream);
+    border: none;
+    padding: 1rem 2.2rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--rust); transform: translateY(-2px); }
+  .btn-outline {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--sand);
+    border: 1px solid rgba(232,220,200,0.4);
+    padding: 1rem 2.2rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--sand); color: var(--cream); transform: translateY(-2px); }
+
+  .hero-visual {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-visual svg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+  .hero-badge {
+    position: absolute;
+    bottom: 3rem; right: 3rem;
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: var(--clay);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    z-index: 3;
+    animation: spin-slow 20s linear infinite;
+  }
+  .hero-badge-inner {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+    line-height: 1.6;
+  }
+  @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* ── INTRO STRIP ── */
+  .intro-strip {
+    background: var(--clay);
+    padding: 1.2rem 5rem;
+    display: flex; align-items: center; gap: 3rem;
+    overflow: hidden;
+  }
+  .intro-strip p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    white-space: nowrap;
+    opacity: 0.9;
+  }
+  .intro-strip .dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: rgba(247,241,232,0.5); flex-shrink: 0;
+  }
+
+  /* ── SECTION COMMON ── */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+  .section-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .section-heading.light { color: var(--cream); }
+  .section-sub {
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: #5A4F42;
+    line-height: 1.7;
+    max-width: 520px;
+  }
+  .section-sub.light { color: var(--sand); opacity: 0.85; }
+
+  /* ── STORY ── */
+  .story {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 7rem 0;
+    max-width: 1200px; margin: 0 auto;
+    padding-left: 5rem; padding-right: 5rem;
+    align-items: center;
+    gap: 6rem;
+  }
+  .story-visual {
+    position: relative;
+    height: 480px;
+  }
+  .story-visual svg { width: 100%; height: 100%; }
+  .story-text blockquote {
+    font-size: 1.6rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink);
+    border-left: 3px solid var(--clay);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+    line-height: 1.5;
+  }
+
+  /* ── PRODUCTS ── */
+  .products {
+    background: var(--ink);
+    padding: 7rem 5rem;
+  }
+  .products-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .product-card {
+    background: #231F1B;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .product-card:hover { background: #2D2720; }
+  .product-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--clay);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .product-card:hover::before { transform: scaleX(1); }
+  .product-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(196,98,45,0.12);
+    line-height: 1;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .product-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+  }
+  .product-size {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--clay);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .product-desc {
+    font-size: 1rem;
+    font-weight: 300;
+    color: #8A7E74;
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+  .product-price {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--sand);
+  }
+  .product-icon {
+    position: absolute; bottom: 2rem; right: 2rem;
+    opacity: 0.15;
+  }
+
+  /* ── FEATURES ── */
+  .features {
+    padding: 7rem 5rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+    margin-top: 4rem;
+  }
+  .feature-item {}
+  .feature-icon {
+    width: 48px; height: 48px;
+    margin-bottom: 1.2rem;
+  }
+  .feature-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+  .feature-desc {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: #6A5F54;
+    line-height: 1.65;
+  }
+
+  /* ── LOWCOUNTRY SECTION ── */
+  .lowcountry {
+    background: var(--water);
+    padding: 7rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .lowcountry-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+  }
+  .lowcountry-list {
+    list-style: none;
+    margin-top: 2.5rem;
+  }
+  .lowcountry-list li {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--water-lt);
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(212,232,244,0.2);
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .lowcountry-list li::before {
+    content: '→';
+    color: var(--clay);
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .lowcountry-visual { position: relative; }
+  .lowcountry-visual svg { width: 100%; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    padding: 7rem 5rem;
+    background: var(--sand);
+  }
+  .testimonials-inner { max-width: 1200px; margin: 0 auto; }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 2rem; margin-top: 4rem;
+  }
+  .testimonial-card {
+    background: var(--cream);
+    padding: 2rem;
+    border-top: 3px solid var(--clay);
+  }
+  .testimonial-text {
+    font-size: 1.1rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .testimonial-author {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--ink);
+    padding: 7rem 5rem;
+  }
+  .contact-inner {
+    max-width: 700px; margin: 0 auto; text-align: center;
+  }
+  .contact-inner .section-sub.light { margin: 0 auto 3rem; }
+  .contact-form {
+    display: flex; flex-direction: column; gap: 1rem;
+    text-align: left;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form select {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(232,220,200,0.2);
+    color: var(--cream);
+    padding: 0.9rem 1.1rem;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: rgba(232,220,200,0.35); }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--clay); }
+  .contact-form textarea { resize: vertical; min-height: 100px; }
+  .contact-form .btn-primary { width: 100%; text-align: center; font-size: 0.85rem; margin-top: 0.5rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0E0C0A;
+    padding: 3rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(196,98,45,0.2);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; color: var(--clay); letter-spacing: 0.08em;
+  }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    color: rgba(232,220,200,0.35);
+    text-transform: uppercase;
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(232,220,200,0.5); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--clay); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-text > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-text > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-text > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-text > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-text > *:nth-child(4) { animation-delay: 0.55s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .hero-text { padding: 7rem 2rem 4rem; }
+    .intro-strip { padding: 1.2rem 2rem; }
+    .story { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+    .story-visual { height: 300px; }
+    .products { padding: 4rem 2rem; }
+    .products-grid { grid-template-columns: 1fr; }
+    .products-header { flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+    .features { padding: 4rem 2rem; }
+    .features-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .lowcountry { padding: 4rem 2rem; }
+    .lowcountry-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .testimonials { padding: 4rem 2rem; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact { padding: 4rem 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <a class="nav-logo" href="#"><span>Santee</span> Coopers</a>
+  <ul class="nav-links">
+    <li><a href="#products">Coolers</a></li>
+    <li><a href="#features">Built Different</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Santee, South Carolina · Est. 2024</p>
+    <h1 class="hero-title">
+      Built for<br>
+      <span class="accent">The Wild</span>
+    </h1>
+    <p class="hero-tagline">Premium hard coolers engineered for the heat, the haul, and the Lowcountry life.</p>
+    <div class="hero-cta">
+      <a href="#products" class="btn-primary">Shop Coolers</a>
+      <a href="#story" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <!-- Illustrative lake & marsh scene -->
+    <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <!-- Sky gradient -->
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0B2A42"/>
+          <stop offset="60%" stop-color="#1C4B6E"/>
+          <stop offset="100%" stop-color="#C4622D" stop-opacity="0.6"/>
+        </linearGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1C4B6E"/>
+          <stop offset="100%" stop-color="#0B2038"/>
+        </linearGradient>
+      </defs>
+      <rect width="600" height="800" fill="url(#sky)"/>
+      <!-- Water -->
+      <rect y="500" width="600" height="300" fill="url(#water)" opacity="0.9"/>
+      <!-- Sun/glow -->
+      <ellipse cx="300" cy="480" rx="300" ry="80" fill="#C4622D" opacity="0.25"/>
+      <circle cx="300" cy="480" r="48" fill="#E8922A" opacity="0.7"/>
+      <circle cx="300" cy="480" r="32" fill="#F7C96A" opacity="0.9"/>
+      <!-- Sun reflection -->
+      <ellipse cx="300" cy="560" rx="18" ry="90" fill="#F7C96A" opacity="0.2"/>
+      <!-- Marsh grass left -->
+      <g fill="#1A2E1A">
+        <rect x="-10" y="440" width="8" height="120" rx="2"/>
+        <rect x="5"   y="420" width="6" height="140" rx="2"/>
+        <rect x="18"  y="450" width="7" height="110" rx="2"/>
+        <rect x="30"  y="430" width="5" height="130" rx="2"/>
+        <rect x="42"  y="460" width="8" height="100" rx="2"/>
+        <rect x="55"  y="435" width="6" height="125" rx="2"/>
+        <rect x="68"  y="455" width="9" height="105" rx="2"/>
+        <rect x="82"  y="442" width="5" height="118" rx="2"/>
+        <rect x="94"  y="470" width="7" height="90"  rx="2"/>
+        <rect x="106" y="448" width="6" height="112" rx="2"/>
+      </g>
+      <!-- Marsh grass right -->
+      <g fill="#1A2E1A">
+        <rect x="490" y="445" width="8"  height="115" rx="2"/>
+        <rect x="505" y="425" width="6"  height="135" rx="2"/>
+        <rect x="518" y="455" width="9"  height="105" rx="2"/>
+        <rect x="533" y="438" width="5"  height="122" rx="2"/>
+        <rect x="545" y="462" width="7"  height="98"  rx="2"/>
+        <rect x="558" y="440" width="8"  height="120" rx="2"/>
+        <rect x="572" y="452" width="6"  height="108" rx="2"/>
+        <rect x="585" y="432" width="9"  height="128" rx="2"/>
+      </g>
+      <!-- Cypress silhouette left -->
+      <g fill="#0D1F0D">
+        <rect x="70" y="240" width="12" height="260"/>
+        <ellipse cx="76" cy="250" rx="36" ry="90"/>
+        <ellipse cx="66" cy="300" rx="22" ry="55"/>
+        <ellipse cx="86" cy="310" rx="20" ry="50"/>
+      </g>
+      <!-- Cypress silhouette right -->
+      <g fill="#0D1F0D">
+        <rect x="508" y="200" width="14" height="300"/>
+        <ellipse cx="515" cy="210" rx="40" ry="100"/>
+        <ellipse cx="502" cy="270" rx="24" ry="60"/>
+        <ellipse cx="528" cy="280" rx="22" ry="55"/>
+      </g>
+      <!-- Cooler centered (stylized block illustration) -->
+      <g transform="translate(170, 310)">
+        <!-- Cooler body -->
+        <rect x="0" y="30" width="260" height="160" rx="10" fill="#8C3D18"/>
+        <rect x="0" y="30" width="260" height="160" rx="10" fill="none" stroke="#C4622D" stroke-width="2"/>
+        <!-- Lid -->
+        <rect x="-6" y="10" width="272" height="50" rx="8" fill="#A04B1F"/>
+        <rect x="-6" y="10" width="272" height="50" rx="8" fill="none" stroke="#C4622D" stroke-width="1.5"/>
+        <!-- Lid latch -->
+        <rect x="110" y="55" width="40" height="12" rx="4" fill="#C4622D"/>
+        <!-- Handle left -->
+        <rect x="-20" y="50" width="20" height="8" rx="4" fill="#6B2D0E"/>
+        <!-- Handle right -->
+        <rect x="260" y="50" width="20" height="8" rx="4" fill="#6B2D0E"/>
+        <!-- Brand text on side -->
+        <text x="130" y="120" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="28" fill="#C4622D" letter-spacing="3" opacity="0.7">SANTEE</text>
+        <text x="130" y="148" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="18" fill="#E8DCC8" letter-spacing="8" opacity="0.5">COOPERS</text>
+        <!-- Rubber feet -->
+        <rect x="20"  y="186" width="16" height="8" rx="3" fill="#1A1714"/>
+        <rect x="224" y="186" width="16" height="8" rx="3" fill="#1A1714"/>
+      </g>
+      <!-- Water ripples -->
+      <ellipse cx="300" cy="555" rx="80" ry="8" fill="none" stroke="#C4D8E8" stroke-width="0.8" opacity="0.3"/>
+      <ellipse cx="300" cy="575" rx="120" ry="10" fill="none" stroke="#C4D8E8" stroke-width="0.6" opacity="0.2"/>
+      <ellipse cx="300" cy="600" rx="160" ry="12" fill="none" stroke="#C4D8E8" stroke-width="0.4" opacity="0.15"/>
+      <!-- Stars -->
+      <circle cx="120" cy="80"  r="1.5" fill="#F7F1E8" opacity="0.8"/>
+      <circle cx="200" cy="40"  r="1"   fill="#F7F1E8" opacity="0.6"/>
+      <circle cx="340" cy="60"  r="1.5" fill="#F7F1E8" opacity="0.7"/>
+      <circle cx="450" cy="90"  r="1"   fill="#F7F1E8" opacity="0.5"/>
+      <circle cx="520" cy="55"  r="1.5" fill="#F7F1E8" opacity="0.8"/>
+      <circle cx="80"  cy="130" r="1"   fill="#F7F1E8" opacity="0.4"/>
+      <circle cx="400" cy="120" r="1"   fill="#F7F1E8" opacity="0.6"/>
+    </svg>
+
+    <!-- Rotating badge -->
+    <div class="hero-badge">
+      <div class="hero-badge-inner">
+        Made in<br>the<br>Lowcountry
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STRIP ── -->
+<div class="intro-strip">
+  <p>Rotomolded construction</p><div class="dot"></div>
+  <p>7-day ice retention</p><div class="dot"></div>
+  <p>Lifetime warranty</p><div class="dot"></div>
+  <p>Bear-resistant certified</p><div class="dot"></div>
+  <p>Made for South Carolina</p><div class="dot"></div>
+  <p>Free shipping over $200</p><div class="dot"></div>
+</div>
+
+<!-- ── STORY ── -->
+<section id="story">
+  <div class="story">
+    <div class="story-visual">
+      <!-- Lake Moultrie / Santee topographic illustration -->
+      <svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lakefill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D4E8F4"/>
+            <stop offset="100%" stop-color="#A8CDE4"/>
+          </linearGradient>
+        </defs>
+        <!-- Topo rings -->
+        <ellipse cx="240" cy="240" rx="220" ry="200" fill="none" stroke="#E8DCC8" stroke-width="1" opacity="0.8"/>
+        <ellipse cx="240" cy="240" rx="180" ry="160" fill="none" stroke="#E8DCC8" stroke-width="1" opacity="0.6"/>
+        <ellipse cx="240" cy="240" rx="140" ry="120" fill="none" stroke="#E8DCC8" stroke-width="1" opacity="0.4"/>
+        <!-- Lake shape -->
+        <path d="M100,180 Q130,120 200,140 Q260,100 320,150 Q380,130 400,200 Q430,260 380,320 Q340,380 260,370 Q180,380 140,320 Q80,270 100,180Z"
+              fill="url(#lakefill)" opacity="0.85"/>
+        <!-- Lake label -->
+        <text x="235" y="235" text-anchor="middle" font-family="'DM Mono',monospace" font-size="11" fill="#1C4B6E" letter-spacing="1" opacity="0.8">LAKE</text>
+        <text x="235" y="252" text-anchor="middle" font-family="'DM Mono',monospace" font-size="11" fill="#1C4B6E" letter-spacing="1" opacity="0.8">MOULTRIE</text>
+        <!-- Compass rose -->
+        <g transform="translate(390,80)">
+          <line x1="0" y1="-24" x2="0" y2="24" stroke="#C4622D" stroke-width="1.5"/>
+          <line x1="-24" y1="0" x2="24" y2="0" stroke="#3A5A2E" stroke-width="1.5"/>
+          <polygon points="0,-24 -5,-10 5,-10" fill="#C4622D"/>
+          <text x="0" y="-28" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" fill="#C4622D">N</text>
+        </g>
+        <!-- Santee marker -->
+        <circle cx="170" cy="310" r="6" fill="#C4622D"/>
+        <text x="182" y="314" font-family="'DM Mono',monospace" font-size="10" fill="#1A1714" letter-spacing="0.5">Santee</text>
+        <!-- Scale bar -->
+        <line x1="60" y1="430" x2="160" y2="430" stroke="#888" stroke-width="1"/>
+        <line x1="60" y1="424" x2="60" y2="436" stroke="#888" stroke-width="1"/>
+        <line x1="160" y1="424" x2="160" y2="436" stroke="#888" stroke-width="1"/>
+        <text x="110" y="446" text-anchor="middle" font-family="'DM Mono',monospace" font-size="9" fill="#888">10 mi</text>
+      </svg>
+    </div>
+    <div class="story-text">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-heading">Born on the banks of Santee</h2>
+      <blockquote>"If it can survive a three-day fishing trip on Lake Marion, it can survive anything."</blockquote>
+      <p class="section-sub">
+        Santee Coopers started as a tailgate argument about which cooler was worth a damn. We couldn't find one built with the heat, humidity, and haul of the South Carolina Lowcountry in mind — so we built our own. Rotomolded in the USA, tested on the Santee lakes, and guaranteed for life.
+      </p>
+      <br>
+      <a href="#products" class="btn-primary" style="margin-top:1rem;">See the lineup</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTS ── -->
+<section id="products" class="products">
+  <div class="products-header">
+    <div>
+      <span class="section-label" style="color:var(--clay);">The Lineup</span>
+      <h2 class="section-heading light">Choose Your Cooler</h2>
+    </div>
+    <p class="section-sub light" style="max-width:320px;">Every model is rotomolded, bear-resistant, and backed by our lifetime warranty.</p>
+  </div>
+
+  <div class="products-grid">
+    <!-- Product 1 -->
+    <div class="product-card">
+      <span class="product-number">01</span>
+      <p class="product-name">The Daybreak</p>
+      <p class="product-size">20 QT · Small</p>
+      <p class="product-desc">Your daily companion. Fits a six-pack and two days of ice for the morning hunt or afternoon on the water.</p>
+      <p class="product-price">$249</p>
+      <svg class="product-icon" width="80" height="60" viewBox="0 0 80 60">
+        <rect x="5" y="12" width="70" height="42" rx="4" fill="none" stroke="#C4622D" stroke-width="1.5"/>
+        <rect x="0" y="8" width="80" height="16" rx="4" fill="none" stroke="#C4622D" stroke-width="1"/>
+      </svg>
+    </div>
+    <!-- Product 2 -->
+    <div class="product-card" style="border-top:3px solid var(--clay);">
+      <span class="product-number" style="color:rgba(196,98,45,0.25);">02</span>
+      <p class="product-name">The Santee 45</p>
+      <p class="product-size">45 QT · Mid-Size · Best Seller</p>
+      <p class="product-desc">The sweet spot. Seven days of ice, room for the catch, and light enough to carry to the dock alone.</p>
+      <p class="product-price">$399</p>
+      <svg class="product-icon" width="80" height="60" viewBox="0 0 80 60">
+        <rect x="5" y="12" width="70" height="42" rx="4" fill="none" stroke="#C4622D" stroke-width="1.5"/>
+        <rect x="0" y="8" width="80" height="16" rx="4" fill="none" stroke="#C4622D" stroke-width="1"/>
+      </svg>
+    </div>
+    <!-- Product 3 -->
+    <div class="product-card">
+      <span class="product-number">03</span>
+      <p class="product-name">The Lowcountry 75</p>
+      <p class="product-size">75 QT · Full-Size</p>
+      <p class="product-desc">Built for the whole crew. Deer camp, family beach weekend, tailgate before the Clemson game — this is the one.</p>
+      <p class="product-price">$549</p>
+      <svg class="product-icon" width="80" height="60" viewBox="0 0 80 60">
+        <rect x="5" y="12" width="70" height="42" rx="4" fill="none" stroke="#C4622D" stroke-width="1.5"/>
+        <rect x="0" y="8" width="80" height="16" rx="4" fill="none" stroke="#C4622D" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section id="features" class="features">
+  <span class="section-label">Built Different</span>
+  <h2 class="section-heading">Why Santee Coopers</h2>
+  <div class="features-grid">
+    <div class="feature-item">
+      <svg class="feature-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="20" stroke="#C4622D" stroke-width="1.5"/>
+        <path d="M24 10 L24 24 L34 30" stroke="#C4622D" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <p class="feature-title">7-Day Ice Retention</p>
+      <p class="feature-desc">2.5" of pressure-injected polyurethane foam insulation keeps ice longer than anything else on the market — tested in 100°F South Carolina heat.</p>
+    </div>
+    <div class="feature-item">
+      <svg class="feature-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="24,4 44,40 4,40" stroke="#C4622D" stroke-width="1.5" fill="none"/>
+        <line x1="24" y1="18" x2="24" y2="30" stroke="#C4622D" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="24" cy="34" r="1.5" fill="#C4622D"/>
+      </svg>
+      <p class="feature-title">Rotomolded One-Piece</p>
+      <p class="feature-desc">No seams, no cracks, no weak points. Rotomolded construction means your cooler is as tough as the day you bought it — forever.</p>
+    </div>
+    <div class="feature-item">
+      <svg class="feature-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="16" width="32" height="24" rx="4" stroke="#C4622D" stroke-width="1.5"/>
+        <path d="M16 16 L16 12 Q16 8 24 8 Q32 8 32 12 L32 16" stroke="#C4622D" stroke-width="1.5" fill="none"/>
+        <circle cx="24" cy="28" r="3" stroke="#C4622D" stroke-width="1.5"/>
+      </svg>
+      <p class="feature-title">Bear-Resistant Certified</p>
+      <p class="feature-desc">IGBC certified bear-resistant. The rubber T-rex latches and thick walls aren't just for bears — they're for keeping your drinks safe from every threat.</p>
+    </div>
+    <div class="feature-item">
+      <svg class="feature-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 4 Q36 12 40 24 Q44 38 24 44 Q4 38 8 24 Q12 12 24 4Z" stroke="#C4622D" stroke-width="1.5" fill="none"/>
+        <path d="M18 24 L22 28 L30 20" stroke="#C4622D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p class="feature-title">Lifetime Warranty</p>
+      <p class="feature-desc">We don't build things to replace them. Every Santee Coopers cooler is backed by a no-questions-asked lifetime warranty on materials and workmanship.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── LOWCOUNTRY ── -->
+<section class="lowcountry">
+  <div class="lowcountry-inner">
+    <div>
+      <span class="section-label">The Lowcountry Life</span>
+      <h2 class="section-heading light">Made for where you live</h2>
+      <p class="section-sub light">From the Santee Delta to the Grand Strand, these coolers are built for the places and seasons that define South Carolina outdoor life.</p>
+      <ul class="lowcountry-list">
+        <li>Catfishing on Lake Marion at sunrise</li>
+        <li>Opening morning of dove season in Orangeburg County</li>
+        <li>Saturday tailgate in Columbia or Clemson</li>
+        <li>Lowcountry boil on the dock in August</li>
+        <li>Long weekend at Edisto or Pawleys Island</li>
+        <li>Deer camp deep in the Pee Dee</li>
+      </ul>
+    </div>
+    <div class="lowcountry-visual">
+      <!-- South Carolina outline illustration -->
+      <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg">
+        <!-- Rough SC outline -->
+        <path d="M30,60 L80,40 L160,30 L260,35 L340,50 L380,90 L370,140 L340,200 L300,260 L240,300 L180,310 L120,290 L70,250 L40,200 L20,140 Z"
+              fill="rgba(28,75,110,0.4)" stroke="#D4E8F4" stroke-width="1.5"/>
+        <!-- Lake Marion dot -->
+        <ellipse cx="200" cy="180" rx="28" ry="16" fill="rgba(212,232,244,0.5)" stroke="#D4E8F4" stroke-width="1"/>
+        <text x="200" y="185" text-anchor="middle" font-family="'DM Mono',monospace" font-size="9" fill="#D4E8F4" opacity="0.8">Lake Marion</text>
+        <!-- Santee marker -->
+        <circle cx="185" cy="200" r="5" fill="#C4622D"/>
+        <text x="196" y="204" font-family="'DM Mono',monospace" font-size="10" fill="#F7F1E8" opacity="0.9">Santee</text>
+        <!-- Charleston marker -->
+        <circle cx="295" cy="255" r="4" fill="#C8922A"/>
+        <text x="306" y="259" font-family="'DM Mono',monospace" font-size="10" fill="#F7F1E8" opacity="0.8">Charleston</text>
+        <!-- Columbia marker -->
+        <circle cx="210" cy="150" r="4" fill="#C8922A"/>
+        <text x="220" y="154" font-family="'DM Mono',monospace" font-size="10" fill="#F7F1E8" opacity="0.8">Columbia</text>
+        <!-- Grid lines -->
+        <line x1="0" y1="113" x2="400" y2="113" stroke="#D4E8F4" stroke-width="0.3" opacity="0.3"/>
+        <line x1="0" y1="170" x2="400" y2="170" stroke="#D4E8F4" stroke-width="0.3" opacity="0.3"/>
+        <line x1="0" y1="227" x2="400" y2="227" stroke="#D4E8F4" stroke-width="0.3" opacity="0.3"/>
+        <line x1="100" y1="0" x2="100" y2="340" stroke="#D4E8F4" stroke-width="0.3" opacity="0.3"/>
+        <line x1="200" y1="0" x2="200" y2="340" stroke="#D4E8F4" stroke-width="0.3" opacity="0.3"/>
+        <line x1="300" y1="0" x2="300" y2="340" stroke="#D4E8F4" stroke-width="0.3" opacity="0.3"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <span class="section-label">In the Field</span>
+    <h2 class="section-heading">Real Lowcountry folks</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-text">"Took the 45 on a three-day striper trip on Lake Murray. Came home Sunday, still had ice. That's all I needed to know."</p>
+        <p class="testimonial-author">— Bobby T., Lexington SC</p>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">"Dropped it off the back of my truck in a parking lot and the only thing hurt was my pride. Thing didn't even scratch."</p>
+        <p class="testimonial-author">— Jenna M., Summerville SC</p>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">"Brought it to deer camp six weekends straight. Four guys, four days of food each time. It's not a cooler, it's furniture."</p>
+        <p class="testimonial-author">— Marcus D., Florence SC</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" class="contact">
+  <div class="contact-inner">
+    <span class="section-label">Get in Touch</span>
+    <h2 class="section-heading light">Questions? We're right here.</h2>
+    <p class="section-sub light">Whether you need help picking a cooler or want to talk shop about the Santee lakes — drop us a line.</p>
+    <br>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <input type="text" placeholder="First name" required>
+        <input type="text" placeholder="Last name" required>
+      </div>
+      <input type="email" placeholder="Email address" required>
+      <select>
+        <option value="" disabled selected>I'm interested in...</option>
+        <option>The Daybreak (20 QT)</option>
+        <option>The Santee 45 (45 QT)</option>
+        <option>The Lowcountry 75 (75 QT)</option>
+        <option>General question</option>
+        <option>Wholesale / dealer inquiry</option>
+      </select>
+      <textarea placeholder="Tell us what's on your mind..."></textarea>
+      <button type="submit" class="btn-primary">Send Message</button>
+    </form>
+    <p id="form-success" style="display:none; font-family:'DM Mono',monospace; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--moss-lt); margin-top:1.5rem; text-align:center;">
+      ✓ Message received — we'll be in touch soon!
+    </p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">Santee Coopers</div>
+  <p class="footer-copy">© 2024 Santee Coopers LLC · Santee, South Carolina</p>
+  <nav class="footer-links">
+    <a href="#products">Shop</a>
+    <a href="#story">Story</a>
+    <a href="#features">Features</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  e.target.style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+}
+// Smooth reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.product-card, .feature-item, .testimonial-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
